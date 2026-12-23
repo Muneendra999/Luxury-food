@@ -1,0 +1,1524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ROYAL TASTE | Premium Restaurant</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #111;
+    color: #fff;
+}
+
+:root {
+    --gold: #d5a84c;
+    --dark: #111;
+    --light: #f5f0e8;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    transition: .3s;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+header {
+    background: #151515;
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid #333;
+}
+
+.logo {
+    color: var(--gold);
+    font-size: 25px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+nav {
+    display: flex;
+    gap: 25px;
+    align-items: center;
+}
+
+nav a {
+    font-size: 14px;
+    color: #eee;
+}
+
+nav a:hover {
+    color: var(--gold);
+}
+
+.nav-btn {
+    background: var(--gold);
+    padding: 10px 17px;
+    color: #111;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+.menu-toggle {
+    display: none;
+    color: white;
+    background: transparent;
+    font-size: 25px;
+}
+
+.hero {
+    min-height: 570px;
+    display: flex;
+    align-items: center;
+    padding: 70px 8%;
+    background:
+    linear-gradient(90deg,rgba(0,0,0,.95),rgba(0,0,0,.3)),
+    url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1600')
+    center/cover;
+}
+
+.hero-content {
+    max-width: 600px;
+}
+
+.hero h1 {
+    font-size: clamp(38px,6vw,65px);
+    line-height: 1.15;
+    margin: 15px 0;
+}
+
+.hero h1 span {
+    color: var(--gold);
+}
+
+.hero p {
+    color: #ddd;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+.small-title {
+    color: var(--gold);
+    letter-spacing: 4px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.gold-btn {
+    background: var(--gold);
+    color: #111;
+    padding: 13px 24px;
+    border-radius: 5px;
+    font-weight: bold;
+    display: inline-block;
+}
+
+.gold-btn:hover {
+    background: white;
+    transform: translateY(-3px);
+}
+
+section {
+    padding: 75px 7%;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.section-title h2 {
+    font-size: 34px;
+    margin: 10px 0;
+}
+
+.section-title p {
+    color: #aaa;
+}
+
+.about {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 45px;
+    align-items: center;
+}
+
+.about img {
+    width: 100%;
+    height: 370px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.about-text h2 {
+    font-size: 35px;
+    margin: 15px 0;
+}
+
+.about-text p {
+    color: #bbb;
+    line-height: 1.9;
+    margin-bottom: 20px;
+}
+
+.features {
+    display: flex;
+    gap: 25px;
+    margin: 25px 0;
+    flex-wrap: wrap;
+}
+
+.features div {
+    color: var(--gold);
+    font-weight: bold;
+}
+
+.menu-section {
+    background: #191919;
+}
+
+.filters {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 30px;
+}
+
+.filter-btn {
+    padding: 10px 20px;
+    background: #292929;
+    color: white;
+    border-radius: 20px;
+}
+
+.filter-btn.active,
+.filter-btn:hover {
+    background: var(--gold);
+    color: #111;
+}
+
+.search-box {
+    display: block;
+    margin: 0 auto 30px;
+    width: min(100%, 400px);
+    padding: 13px;
+    background: #252525;
+    border: 1px solid #444;
+    border-radius: 6px;
+    color: white;
+    outline: none;
+}
+
+.food-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
+    gap: 25px;
+}
+
+.food-card {
+    background: #252525;
+    border-radius: 10px;
+    overflow: hidden;
+    transition: .3s;
+}
+
+.food-card:hover {
+    transform: translateY(-7px);
+}
+
+.food-card img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+}
+
+.food-info {
+    padding: 18px;
+}
+
+.food-info h3 {
+    margin-bottom: 8px;
+}
+
+.food-info p {
+    color: #aaa;
+    font-size: 13px;
+    line-height: 1.6;
+    min-height: 40px;
+}
+
+.food-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 17px;
+}
+
+.price {
+    color: var(--gold);
+    font-weight: bold;
+    font-size: 19px;
+}
+
+.add-btn {
+    background: var(--gold);
+    padding: 9px 13px;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+.add-btn:hover {
+    background: white;
+}
+
+.reservation {
+    background: #1b1b1b;
+}
+
+.form-container {
+    max-width: 750px;
+    margin: auto;
+    background: #252525;
+    padding: 30px;
+    border-radius: 10px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 13px;
+    background: #181818;
+    color: white;
+    border: 1px solid #444;
+    border-radius: 5px;
+    outline: none;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 90px;
+}
+
+.form-container label {
+    display: block;
+    margin-bottom: 8px;
+    color: #ddd;
+    font-size: 14px;
+}
+
+.form-field {
+    margin-bottom: 17px;
+}
+
+.full {
+    grid-column: 1/-1;
+}
+
+.reviews {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+    gap: 20px;
+}
+
+.review-card {
+    background: #252525;
+    padding: 25px;
+    border-radius: 8px;
+}
+
+.review-card p {
+    color: #bbb;
+    line-height: 1.8;
+    margin: 15px 0;
+}
+
+.stars {
+    color: var(--gold);
+}
+
+.contact {
+    background: #191919;
+    text-align: center;
+}
+
+.contact p {
+    color: #bbb;
+    line-height: 2;
+}
+
+footer {
+    padding: 35px 7%;
+    text-align: center;
+    background: #090909;
+    color: #aaa;
+}
+
+footer span {
+    color: var(--gold);
+}
+
+/* CART PANEL */
+
+.cart-panel {
+    position: fixed;
+    top: 0;
+    right: -420px;
+    width: min(400px,100%);
+    height: 100vh;
+    background: #202020;
+    z-index: 300;
+    padding: 25px;
+    transition: .4s;
+    overflow-y: auto;
+    box-shadow: -5px 0 20px #0008;
+}
+
+.cart-panel.open {
+    right: 0;
+}
+
+.cart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.close-btn {
+    background: transparent;
+    color: white;
+    font-size: 25px;
+}
+
+.cart-item {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    border-bottom: 1px solid #444;
+    padding: 15px 0;
+}
+
+.cart-item img {
+    width: 65px;
+    height: 65px;
+    object-fit: cover;
+    border-radius: 5px;
+}
+
+.cart-item-info {
+    flex: 1;
+}
+
+.cart-item-info p {
+    color: var(--gold);
+    margin-top: 5px;
+}
+
+.qty {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    margin-top: 8px;
+}
+
+.qty button {
+    padding: 4px 9px;
+    background: var(--gold);
+    border-radius: 3px;
+}
+
+.cart-total {
+    border-top: 1px solid #555;
+    margin-top: 20px;
+    padding-top: 20px;
+    font-size: 20px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.checkout-btn {
+    width: 100%;
+    margin-top: 20px;
+}
+
+/* MODALS */
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 400;
+    background: #000c;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+}
+
+.modal.show {
+    display: flex;
+}
+
+.modal-content {
+    width: min(450px,100%);
+    background: #242424;
+    padding: 30px;
+    border-radius: 10px;
+    position: relative;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.modal-content h2 {
+    color: var(--gold);
+    margin-bottom: 20px;
+}
+
+.modal-content .form-field {
+    margin-top: 15px;
+}
+
+.modal-close {
+    position: absolute;
+    right: 15px;
+    top: 12px;
+    color: white;
+    background: none;
+    font-size: 24px;
+}
+
+.modal-content .gold-btn {
+    width: 100%;
+    margin-top: 10px;
+}
+
+.switch-text {
+    text-align: center;
+    margin-top: 20px;
+    color: #bbb;
+    font-size: 14px;
+}
+
+.switch-text a {
+    color: var(--gold);
+    cursor: pointer;
+}
+
+#toast {
+    position: fixed;
+    bottom: 25px;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: var(--gold);
+    color: #111;
+    padding: 13px 22px;
+    border-radius: 5px;
+    z-index: 500;
+    font-weight: bold;
+    transition: .3s;
+}
+
+#toast.show {
+    transform: translateX(-50%) translateY(0);
+}
+
+@media(max-width:800px) {
+    nav {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background: #151515;
+        padding: 25px;
+        flex-direction: column;
+    }
+
+    nav.show {
+        display: flex;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .about {
+        grid-template-columns: 1fr;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .full {
+        grid-column: auto;
+    }
+
+    .hero {
+        min-height: 500px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<header>
+    <div class="logo">ROYAL TASTE.</div>
+
+    <nav id="navbar">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#menu">Menu</a>
+        <a href="#reservation">Reservation</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#contact">Contact</a>
+        <button class="nav-btn" onclick="openCart()">
+            Cart (<span id="cart-count">0</span>)
+        </button>
+        <button class="nav-btn" onclick="openLogin()">Login</button>
+    </nav>
+
+    <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+</header>
+
+<!-- HOME -->
+
+<section class="hero" id="home">
+    <div class="hero-content">
+        <div class="small-title">WELCOME TO ROYAL TASTE</div>
+
+        <h1>Experience The Art Of <span>Fine Dining</span></h1>
+
+        <p>
+            Discover delicious flavours, premium ingredients
+            and unforgettable dining experiences.
+            Every meal is prepared with passion and perfection.
+        </p>
+
+        <a href="#menu" class="gold-btn">Explore Our Menu</a>
+    </div>
+</section>
+
+<!-- ABOUT -->
+
+<section id="about" class="about">
+
+    <img
+    src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=900"
+    alt="Restaurant dining">
+
+    <div class="about-text">
+        <div class="small-title">OUR STORY</div>
+
+        <h2>Where Taste Meets Excellence</h2>
+
+        <p>
+            At Royal Taste, we believe food is more than just
+            a meal. It is an experience that brings people
+            together. Our chefs create delicious dishes using
+            fresh ingredients and traditional cooking methods.
+        </p>
+
+        <div class="features">
+            <div>★ Premium Quality</div>
+            <div>★ Expert Chefs</div>
+            <div>★ Fresh Ingredients</div>
+        </div>
+
+        <a href="#reservation" class="gold-btn">Book A Table</a>
+    </div>
+</section>
+
+<!-- FOOD MENU -->
+
+<section class="menu-section" id="menu">
+
+    <div class="section-title">
+        <div class="small-title">OUR SPECIALITIES</div>
+        <h2>Explore Our Menu</h2>
+        <p>Discover our chef's favourite dishes.</p>
+    </div>
+
+    <input
+        type="text"
+        class="search-box"
+        id="search"
+        placeholder="Search your favourite food..."
+        oninput="renderMenu()">
+
+    <div class="filters">
+        <button class="filter-btn active"
+        onclick="filterFood('All',this)">All</button>
+
+        <button class="filter-btn"
+        onclick="filterFood('Starter',this)">Starters</button>
+
+        <button class="filter-btn"
+        onclick="filterFood('Main Course',this)">Main Course</button>
+
+        <button class="filter-btn"
+        onclick="filterFood('Dessert',this)">Desserts</button>
+
+        <button class="filter-btn"
+        onclick="filterFood('Drinks',this)">Drinks</button>
+    </div>
+
+    <div class="food-grid" id="food-grid"></div>
+
+</section>
+
+<!-- RESERVATION -->
+
+<section class="reservation" id="reservation">
+
+    <div class="section-title">
+        <div class="small-title">BOOK YOUR EXPERIENCE</div>
+        <h2>Reserve Your Table</h2>
+        <p>Make your special moments memorable.</p>
+    </div>
+
+    <div class="form-container">
+
+        <form id="reservation-form">
+
+            <div class="form-grid">
+
+                <div class="form-field">
+                    <label>Full Name</label>
+                    <input type="text" id="res-name"
+                    placeholder="Enter your name" required>
+                </div>
+
+                <div class="form-field">
+                    <label>Phone Number</label>
+                    <input type="tel" id="res-phone"
+                    pattern="[0-9]{10}"
+                    maxlength="10"
+                    placeholder="10 digit mobile number" required>
+                </div>
+
+                <div class="form-field">
+                    <label>Reservation Date</label>
+                    <input type="date" id="res-date" required>
+                </div>
+
+                <div class="form-field">
+                    <label>Reservation Time</label>
+                    <input type="time" id="res-time" required>
+                </div>
+
+                <div class="form-field full">
+                    <label>Number of Guests</label>
+                    <select id="guests" required>
+                        <option value="">Select guests</option>
+                        <option>1 Person</option>
+                        <option>2 People</option>
+                        <option>3 People</option>
+                        <option>4 People</option>
+                        <option>5 People</option>
+                        <option>6 People</option>
+                        <option>More than 6</option>
+                    </select>
+                </div>
+
+                <div class="form-field full">
+                    <label>Special Requests</label>
+                    <textarea id="requests"
+                    placeholder="Any special requirements?"></textarea>
+                </div>
+
+                <div class="form-field full">
+                    <button class="gold-btn" type="submit">
+                        Confirm Reservation
+                    </button>
+                </div>
+
+            </div>
+        </form>
+    </div>
+</section>
+
+<!-- REVIEWS -->
+
+<section id="reviews">
+
+    <div class="section-title">
+        <div class="small-title">TESTIMONIALS</div>
+        <h2>What Our Customers Say</h2>
+    </div>
+
+    <div class="reviews">
+
+        <div class="review-card">
+            <div class="stars">★★★★★</div>
+            <p>
+                Amazing food and excellent service.
+                The restaurant atmosphere is beautiful.
+            </p>
+            <h3>Rahul Kumar</h3>
+        </div>
+
+        <div class="review-card">
+            <div class="stars">★★★★★</div>
+            <p>
+                Delicious dishes and friendly staff.
+                I really enjoyed the dining experience.
+            </p>
+            <h3>Priya Sharma</h3>
+        </div>
+
+        <div class="review-card">
+            <div class="stars">★★★★★</div>
+            <p>
+                Wonderful place for family dining.
+                Highly recommended for food lovers.
+            </p>
+            <h3>Arjun Reddy</h3>
+        </div>
+
+    </div>
+</section>
+
+<!-- CONTACT -->
+
+<section class="contact" id="contact">
+
+    <div class="small-title">GET IN TOUCH</div>
+
+    <h2 style="margin:15px">Contact Royal Taste</h2>
+
+    <p>📍 Main Road, City Centre, India</p>
+    <p>📞 +91 9876543210</p>
+    <p>✉️ royaltaste@example.com</p>
+    <p>Opening Hours: 10:00 AM – 11:00 PM</p>
+
+</section>
+
+<footer>
+    <p>© 2026 <span>ROYAL TASTE</span>.
+    All Rights Reserved.</p>
+    <p>Designed with Passion for Food Lovers.</p>
+</footer>
+
+<!-- CART PANEL -->
+
+<div class="cart-panel" id="cart-panel">
+
+    <div class="cart-header">
+        <h2>Your Cart</h2>
+        <button class="close-btn" onclick="closeCart()">×</button>
+    </div>
+
+    <div id="cart-items"></div>
+
+    <div class="cart-total">
+        <span>Total:</span>
+        <span id="cart-total">₹0</span>
+    </div>
+
+    <button class="gold-btn checkout-btn"
+    onclick="openCheckout()">Proceed to Checkout</button>
+
+</div>
+
+<!-- LOGIN MODAL -->
+
+<div class="modal" id="login-modal">
+
+    <div class="modal-content">
+
+        <button class="modal-close"
+        onclick="closeModal('login-modal')">×</button>
+
+        <h2 id="login-heading">Welcome Back</h2>
+
+        <form id="login-form">
+
+            <div class="form-field">
+                <label>Email</label>
+                <input type="email" id="login-email"
+                placeholder="Enter email" required>
+            </div>
+
+            <div class="form-field">
+                <label>Password</label>
+                <input type="password" id="login-password"
+                minlength="6"
+                placeholder="Enter password" required>
+            </div>
+
+            <button class="gold-btn" type="submit">Login</button>
+
+        </form>
+
+        <div class="switch-text">
+            New customer?
+            <a onclick="showRegister()">Create Account</a>
+        </div>
+
+    </div>
+</div>
+
+<!-- REGISTER MODAL -->
+
+<div class="modal" id="register-modal">
+
+    <div class="modal-content">
+
+        <button class="modal-close"
+        onclick="closeModal('register-modal')">×</button>
+
+        <h2>Create Account</h2>
+
+        <form id="register-form">
+
+            <div class="form-field">
+                <label>Full Name</label>
+                <input type="text" id="reg-name"
+                placeholder="Your name" required>
+            </div>
+
+            <div class="form-field">
+                <label>Email</label>
+                <input type="email" id="reg-email"
+                placeholder="Your email" required>
+            </div>
+
+            <div class="form-field">
+                <label>Password</label>
+                <input type="password" id="reg-password"
+                minlength="6"
+                placeholder="Minimum 6 characters" required>
+            </div>
+
+            <button class="gold-btn" type="submit">
+                Register
+            </button>
+
+        </form>
+
+        <div class="switch-text">
+            Already registered?
+            <a onclick="showLogin()">Login</a>
+        </div>
+
+    </div>
+</div>
+
+<!-- CHECKOUT MODAL -->
+
+<div class="modal" id="checkout-modal">
+
+    <div class="modal-content">
+
+        <button class="modal-close"
+        onclick="closeModal('checkout-modal')">×</button>
+
+        <h2>Complete Your Order</h2>
+
+        <div id="checkout-summary"
+        style="color:#ddd;margin-bottom:15px"></div>
+
+        <form id="checkout-form">
+
+            <div class="form-field">
+                <label>Customer Name</label>
+                <input type="text" id="customer-name"
+                required placeholder="Your name">
+            </div>
+
+            <div class="form-field">
+                <label>Mobile Number</label>
+                <input type="tel" id="customer-phone"
+                pattern="[0-9]{10}" maxlength="10"
+                required placeholder="10 digit number">
+            </div>
+
+            <div class="form-field">
+                <label>Delivery Address</label>
+                <textarea id="customer-address"
+                required placeholder="Enter delivery address"></textarea>
+            </div>
+
+            <div class="form-field">
+                <label>Payment Method</label>
+                <select id="payment" required>
+                    <option value="">Select payment</option>
+                    <option value="Cash on Delivery">Cash on Delivery</option>
+                    <option value="Demo UPI">Demo UPI</option>
+                </select>
+            </div>
+
+            <button type="submit" class="gold-btn">
+                Place Order
+            </button>
+
+        </form>
+    </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+
+// FOOD DATABASE
+
+const foods = [
+    {
+        id:1,
+        name:"Paneer Tikka",
+        category:"Starter",
+        price:220,
+        rating:"★★★★★",
+        desc:"Delicious grilled paneer with spices.",
+        image:"https://images.unsplash.com/photo-1567188040759-fb8a883dc6d5?w=600"
+    },
+    {
+        id:2,
+        name:"Veg Spring Rolls",
+        category:"Starter",
+        price:160,
+        rating:"★★★★☆",
+        desc:"Crispy rolls with fresh vegetables.",
+        image:"https://images.unsplash.com/photo-1544025162-d76694265947?w=600"
+    },
+    {
+        id:3,
+        name:"Chicken Biryani",
+        category:"Main Course",
+        price:280,
+        rating:"★★★★★",
+        desc:"Traditional aromatic chicken biryani.",
+        image:"https://images.unsplash.com/photo-1563379091339-03246963d96c?w=600"
+    },
+    {
+        id:4,
+        name:"Veg Special Pizza",
+        category:"Main Course",
+        price:320,
+        rating:"★★★★★",
+        desc:"Fresh pizza with cheese and vegetables.",
+        image:"https://images.unsplash.com/photo-1513104890138-7c749659a591?w=600"
+    },
+    {
+        id:5,
+        name:"Classic Burger",
+        category:"Main Course",
+        price:180,
+        rating:"★★★★☆",
+        desc:"Fresh burger with cheese and sauce.",
+        image:"https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600"
+    },
+    {
+        id:6,
+        name:"Chocolate Cake",
+        category:"Dessert",
+        price:150,
+        rating:"★★★★★",
+        desc:"Rich and creamy chocolate dessert.",
+        image:"https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=600"
+    },
+    {
+        id:7,
+        name:"Ice Cream",
+        category:"Dessert",
+        price:100,
+        rating:"★★★★☆",
+        desc:"Delicious creamy ice cream.",
+        image:"https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=600"
+    },
+    {
+        id:8,
+        name:"Fresh Juice",
+        category:"Drinks",
+        price:90,
+        rating:"★★★★☆",
+        desc:"Freshly prepared seasonal fruit juice.",
+        image:"https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=600"
+    }
+];
+
+let selectedCategory = "All";
+
+let cart = JSON.parse(localStorage.getItem("royalCart")) || [];
+
+// DISPLAY FOOD MENU
+
+function renderMenu() {
+
+    const grid = document.getElementById("food-grid");
+
+    const search = document.getElementById("search")
+    .value.toLowerCase();
+
+    const filtered = foods.filter(food => {
+
+        const categoryMatch =
+        selectedCategory === "All" ||
+        food.category === selectedCategory;
+
+        const searchMatch =
+        food.name.toLowerCase().includes(search);
+
+        return categoryMatch && searchMatch;
+    });
+
+    grid.innerHTML = "";
+
+    if(filtered.length === 0) {
+        grid.innerHTML = "<p>No food items found.</p>";
+        return;
+    }
+
+    filtered.forEach(food => {
+
+        grid.innerHTML += `
+        <div class="food-card">
+
+            <img src="${food.image}"
+            alt="${food.name}"
+            loading="lazy">
+
+            <div class="food-info">
+
+                <div class="stars">${food.rating}</div>
+
+                <h3>${food.name}</h3>
+
+                <p>${food.desc}</p>
+
+                <div class="food-bottom">
+
+                    <span class="price">₹${food.price}</span>
+
+                    <button class="add-btn"
+                    onclick="addToCart(${food.id})">
+                    + Add
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+        `;
+    });
+}
+
+// FILTER FOOD
+
+function filterFood(category, button) {
+
+    selectedCategory = category;
+
+    document.querySelectorAll(".filter-btn")
+    .forEach(btn => btn.classList.remove("active"));
+
+    button.classList.add("active");
+
+    renderMenu();
+}
+
+// ADD TO CART
+
+function addToCart(id) {
+
+    const food = foods.find(item => item.id === id);
+
+    const existing = cart.find(item => item.id === id);
+
+    if(existing) {
+        existing.qty++;
+    } else {
+        cart.push({...food, qty:1});
+    }
+
+    saveCart();
+
+    showToast(food.name + " added to cart!");
+}
+
+// SAVE CART
+
+function saveCart() {
+
+    localStorage.setItem("royalCart", JSON.stringify(cart));
+
+    updateCart();
+}
+
+// UPDATE CART
+
+function updateCart() {
+
+    const container = document.getElementById("cart-items");
+
+    container.innerHTML = "";
+
+    let total = 0;
+    let count = 0;
+
+    cart.forEach(item => {
+
+        total += item.price * item.qty;
+        count += item.qty;
+
+        container.innerHTML += `
+
+        <div class="cart-item">
+
+            <img src="${item.image}" alt="${item.name}">
+
+            <div class="cart-item-info">
+
+                <strong>${item.name}</strong>
+
+                <p>₹${item.price * item.qty}</p>
+
+                <div class="qty">
+
+                    <button onclick="changeQty(${item.id},-1)">-</button>
+
+                    <span>${item.qty}</span>
+
+                    <button onclick="changeQty(${item.id},1)">+</button>
+
+                </div>
+
+            </div>
+
+            <button onclick="removeItem(${item.id})"
+            style="background:none;color:#ff7777;font-size:18px">
+            ✕
+            </button>
+
+        </div>
+
+        `;
+    });
+
+    if(cart.length === 0) {
+        container.innerHTML = "<p>Your cart is empty.</p>";
+    }
+
+    document.getElementById("cart-total").innerText = "₹" + total;
+
+    document.getElementById("cart-count").innerText = count;
+}
+
+// CHANGE QUANTITY
+
+function changeQty(id, amount) {
+
+    const item = cart.find(item => item.id === id);
+
+    if(!item) return;
+
+    item.qty += amount;
+
+    if(item.qty <= 0) {
+        cart = cart.filter(item => item.id !== id);
+    }
+
+    saveCart();
+}
+
+// REMOVE ITEM
+
+function removeItem(id) {
+
+    cart = cart.filter(item => item.id !== id);
+
+    saveCart();
+
+    showToast("Item removed!");
+}
+
+// OPEN CART
+
+function openCart() {
+    document.getElementById("cart-panel")
+    .classList.add("open");
+}
+
+function closeCart() {
+    document.getElementById("cart-panel")
+    .classList.remove("open");
+}
+
+// CHECKOUT
+
+function openCheckout() {
+
+    if(cart.length === 0) {
+        showToast("Please add food to your cart!");
+        return;
+    }
+
+    const total = cart.reduce(
+        (sum,item) => sum + item.price * item.qty,0
+    );
+
+    document.getElementById("checkout-summary").innerHTML =
+    `<strong>Order Total: ₹${total}</strong>`;
+
+    closeCart();
+
+    document.getElementById("checkout-modal")
+    .classList.add("show");
+}
+
+// PLACE ORDER
+
+document.getElementById("checkout-form")
+.addEventListener("submit",function(e) {
+
+    e.preventDefault();
+
+    const orderId = "RT" + Date.now().toString().slice(-7);
+
+    const total = cart.reduce(
+        (sum,item) => sum + item.price * item.qty,0
+    );
+
+    const order = {
+        orderId,
+        customer:document.getElementById("customer-name").value,
+        phone:document.getElementById("customer-phone").value,
+        address:document.getElementById("customer-address").value,
+        payment:document.getElementById("payment").value,
+        items:cart,
+        total:total,
+        date:new Date().toLocaleString()
+    };
+
+    let orders = JSON.parse(
+        localStorage.getItem("royalOrders") || "[]"
+    );
+
+    orders.push(order);
+
+    localStorage.setItem("royalOrders",JSON.stringify(orders));
+
+    cart = [];
+
+    saveCart();
+
+    closeModal("checkout-modal");
+
+    this.reset();
+
+    showToast("Order placed! ID: " + orderId);
+
+});
+
+// RESERVATION
+
+document.getElementById("res-date").min =
+new Date().toLocaleDateString("en-CA");
+
+document.getElementById("reservation-form")
+.addEventListener("submit",function(e) {
+
+    e.preventDefault();
+
+    const reservation = {
+        name:document.getElementById("res-name").value,
+        phone:document.getElementById("res-phone").value,
+        date:document.getElementById("res-date").value,
+        time:document.getElementById("res-time").value,
+        guests:document.getElementById("guests").value,
+        requests:document.getElementById("requests").value
+    };
+
+    let reservations = JSON.parse(
+        localStorage.getItem("royalReservations") || "[]"
+    );
+
+    reservations.push(reservation);
+
+    localStorage.setItem(
+        "royalReservations",
+        JSON.stringify(reservations)
+    );
+
+    showToast("Reservation request submitted!");
+
+    this.reset();
+
+});
+
+// LOGIN
+
+function openLogin() {
+    document.getElementById("login-modal")
+    .classList.add("show");
+}
+
+function showRegister() {
+
+    closeModal("login-modal");
+
+    document.getElementById("register-modal")
+    .classList.add("show");
+}
+
+function showLogin() {
+
+    closeModal("register-modal");
+
+    openLogin();
+}
+
+// DEMO REGISTRATION
+
+document.getElementById("register-form")
+.addEventListener("submit",function(e) {
+
+    e.preventDefault();
+
+    const user = {
+        name:document.getElementById("reg-name").value,
+        email:document.getElementById("reg-email").value,
+        password:document.getElementById("reg-password").value
+    };
+
+    let users = JSON.parse(
+        localStorage.getItem("royalUsers") || "[]"
+    );
+
+    if(users.some(u => u.email === user.email)) {
+        showToast("Email already registered!");
+        return;
+    }
+
+    users.push(user);
+
+    localStorage.setItem("royalUsers",JSON.stringify(users));
+
+    closeModal("register-modal");
+
+    this.reset();
+
+    showToast("Registration successful!");
+
+});
+
+// DEMO LOGIN
+
+document.getElementById("login-form")
+.addEventListener("submit",function(e) {
+
+    e.preventDefault();
+
+    const email = document.getElementById("login-email").value;
+
+    const password = document.getElementById("login-password").value;
+
+    const users = JSON.parse(
+        localStorage.getItem("royalUsers") || "[]"
+    );
+
+    const user = users.find(
+        u => u.email === email && u.password === password
+    );
+
+    if(user) {
+
+        closeModal("login-modal");
+
+        showToast("Welcome " + user.name + "!");
+
+        this.reset();
+
+    } else {
+
+        showToast("Invalid login details!");
+
+    }
+
+});
+
+// CLOSE MODAL
+
+function closeModal(id) {
+    document.getElementById(id).classList.remove("show");
+}
+
+// MOBILE NAVIGATION
+
+function toggleMenu() {
+    document.getElementById("navbar")
+    .classList.toggle("show");
+}
+
+// TOAST MESSAGE
+
+let toastTimer;
+
+function showToast(message) {
+
+    const toast = document.getElementById("toast");
+
+    toast.innerText = message;
+
+    toast.classList.add("show");
+
+    clearTimeout(toastTimer);
+
+    toastTimer = setTimeout(() => {
+        toast.classList.remove("show");
+    },3000);
+}
+
+// CLOSE NAVIGATION AFTER CLICK
+
+document.querySelectorAll("nav a").forEach(link => {
+
+    link.addEventListener("click",() => {
+        document.getElementById("navbar")
+        .classList.remove("show");
+    });
+
+});
+
+// INITIALIZE WEBSITE
+
+renderMenu();
+
+updateCart();
+
+</script>
+
+</body>
+</html>
